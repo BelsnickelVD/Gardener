@@ -1,0 +1,26 @@
+[gd_scene load_steps=2 format=3 uid="uid://b3tfuvtapdw8s"]
+
+[ext_resource type="PackedScene" uid="uid://dgn3ufmitgq56" path="res://hose.tscn" id="1_o5qli"]
+
+[node name="Main" type="Node2D"]
+
+[node name="PlayArea" type="ColorRect" parent="."]
+offset_left = 240.0
+offset_right = 840.0
+offset_bottom = 1920.0
+color = Color(0.36725813, 0.6559498, 0.3863688, 1)
+
+[node name="LeftBar" type="ColorRect" parent="."]
+offset_right = 240.0
+offset_bottom = 1920.0
+color = Color(0.0035191667, 0.0035191681, 0.0035191672, 1)
+
+[node name="RightBar" type="ColorRect" parent="."]
+offset_left = 840.0
+offset_right = 1080.0
+offset_bottom = 1920.0
+color = Color(0, 0, 0, 1)
+
+[node name="Hose" parent="." instance=ExtResource("1_o5qli")]
+z_index = 10
+position = Vector2(540, 1700)
