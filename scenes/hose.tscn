@@ -1,0 +1,25 @@
+[gd_scene load_steps=4 format=3 uid="uid://dgn3ufmitgq56"]
+
+[ext_resource type="Script" uid="uid://cun6ig83n8aj5" path="res://scripts/hose.gd" id="1_uhfbe"]
+[ext_resource type="Texture2D" uid="uid://cm34h8g2x0omu" path="res://pipes.png" id="2_cfevn"]
+[ext_resource type="AudioStream" uid="uid://b8d0e8wua5iie" path="res://Audio/SFX/shoot.wav" id="2_ptubs"]
+
+[node name="Hose" type="Node2D"]
+script = ExtResource("1_uhfbe")
+
+[node name="HoseSprite" type="ColorRect" parent="."]
+offset_left = -15.0
+offset_top = -30.0
+offset_right = 15.0
+offset_bottom = 70.0
+color = Color(0.34636778, 0.6552393, 0.99999064, 1)
+
+[node name="HoseSpriteTemp" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(0, 19)
+texture = ExtResource("2_cfevn")
+region_enabled = true
+region_rect = Rect2(128, 0, 32, 80)
+
+[node name="shoot" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_ptubs")

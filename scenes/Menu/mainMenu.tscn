@@ -1,0 +1,115 @@
+[gd_scene load_steps=12 format=3 uid="uid://bamgln8gtjl35"]
+
+[ext_resource type="Script" uid="uid://epomtw7yimjw" path="res://scripts/main_menu.gd" id="1_qkhwq"]
+[ext_resource type="PackedScene" uid="uid://b3tfuvtapdw8s" path="res://scenes/main.tscn" id="2_3d1i7"]
+[ext_resource type="Texture2D" uid="uid://bggjoip6q6r2w" path="res://background.png" id="3_4fjmo"]
+[ext_resource type="FontFile" uid="uid://rt7165ahrnlk" path="res://GumtuckeyFont/Gumtuckey.otf" id="4_b8nil"]
+[ext_resource type="AudioStream" uid="uid://c8f815sw0u4tp" path="res://Audio/OST/mainmenu.mp3" id="5_k60ov"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k60ov"]
+bg_color = Color(0.16862746, 0.16862746, 0.16862746, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tnygk"]
+bg_color = Color(0.12156863, 0.12156863, 0.12156863, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4400j"]
+bg_color = Color(0.22745098, 0.22745098, 0.22745098, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b8nil"]
+bg_color = Color(0.16862746, 0.16862746, 0.16862746, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_40vtb"]
+bg_color = Color(0.12156863, 0.12156863, 0.12156863, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lppig"]
+bg_color = Color(0.22745098, 0.22745098, 0.22745098, 1)
+border_color = Color(1, 1, 1, 0.6666667)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_qkhwq")
+game_scene = ExtResource("2_3d1i7")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_4fjmo")
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer"]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/line_spacing = 3
+theme_override_fonts/font = ExtResource("4_b8nil")
+theme_override_font_sizes/font_size = 120
+text = "GARDENER"
+horizontal_alignment = 1
+
+[node name="btn_play" type="Button" parent="CenterContainer/VBoxContainer"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_b8nil")
+theme_override_styles/normal = SubResource("StyleBoxFlat_k60ov")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_tnygk")
+theme_override_styles/hover = SubResource("StyleBoxFlat_4400j")
+text = "Play"
+
+[node name="btn_quit" type="Button" parent="CenterContainer/VBoxContainer"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_b8nil")
+theme_override_styles/normal = SubResource("StyleBoxFlat_b8nil")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_40vtb")
+theme_override_styles/hover = SubResource("StyleBoxFlat_lppig")
+text = "Quit"
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("5_k60ov")
+autoplay = true
+
+[connection signal="pressed" from="CenterContainer/VBoxContainer/btn_play" to="." method="_on_btn_play_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/btn_quit" to="." method="_on_btn_quit_pressed"]

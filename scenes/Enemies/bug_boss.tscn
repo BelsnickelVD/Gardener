@@ -1,0 +1,51 @@
+[gd_scene load_steps=5 format=3 uid="uid://n7oh66gtsa8j"]
+
+[ext_resource type="Script" uid="uid://s0ehmjnwkmxf" path="res://scenes/Enemies/bug_boss.gd" id="1_pxkl5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tu78d"]
+size = Vector2(102, 91)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pxkl5"]
+bg_color = Color(0.3395512, 0.070926346, 0.08422949, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tu78d"]
+bg_color = Color(0.62229055, 0.21206349, 0.18291858, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0, 0, 0, 1)
+
+[node name="BugBoss" type="Area2D"]
+script = ExtResource("1_pxkl5")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_left = -51.0
+offset_top = -46.0
+offset_right = 51.0
+offset_bottom = 45.0
+color = Color(0, 0, 0, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_tu78d")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="BossHealthBar" type="ProgressBar" parent="CanvasLayer"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -200.0
+offset_top = 10.0
+offset_right = 200.0
+offset_bottom = 38.0
+grow_horizontal = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_pxkl5")
+theme_override_styles/fill = SubResource("StyleBoxFlat_tu78d")
+value = 100.0
+show_percentage = false

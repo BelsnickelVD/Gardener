@@ -1,0 +1,100 @@
+[gd_scene load_steps=11 format=3 uid="uid://bfqog7o2lp7rj"]
+
+[ext_resource type="Script" uid="uid://copng0xwhlv16" path="res://scripts/end_screen.gd" id="1_xhwax"]
+[ext_resource type="FontFile" uid="uid://dkskglufcmdgi" path="res://IcicleCountry2.otf" id="3_j5umk"]
+[ext_resource type="FontFile" uid="uid://rt7165ahrnlk" path="res://GumtuckeyFont/Gumtuckey.otf" id="4_b8nil"]
+[ext_resource type="AudioStream" uid="uid://c1uhsboyv5vbu" path="res://Audio/OST/victory.mp3" id="5_j5umk"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k60ov"]
+bg_color = Color(0.16862746, 0.16862746, 0.16862746, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tnygk"]
+bg_color = Color(0.12156863, 0.12156863, 0.12156863, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4400j"]
+bg_color = Color(0.22745098, 0.22745098, 0.22745098, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b8nil"]
+bg_color = Color(0.16862746, 0.16862746, 0.16862746, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_40vtb"]
+bg_color = Color(0.12156863, 0.12156863, 0.12156863, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lppig"]
+bg_color = Color(0.22745098, 0.22745098, 0.22745098, 1)
+border_color = Color(1, 1, 1, 0.6666667)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[node name="VictoryScreen" type="CanvasLayer"]
+process_mode = 3
+script = ExtResource("1_xhwax")
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer"]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/line_spacing = 3
+theme_override_fonts/font = ExtResource("3_j5umk")
+theme_override_font_sizes/font_size = 120
+text = "VICTORY"
+horizontal_alignment = 1
+
+[node name="btn_play" type="Button" parent="CenterContainer/VBoxContainer"]
+process_mode = 3
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_b8nil")
+theme_override_styles/normal = SubResource("StyleBoxFlat_k60ov")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_tnygk")
+theme_override_styles/hover = SubResource("StyleBoxFlat_4400j")
+text = "Play Again"
+
+[node name="btn_quit" type="Button" parent="CenterContainer/VBoxContainer"]
+process_mode = 3
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_b8nil")
+theme_override_styles/normal = SubResource("StyleBoxFlat_b8nil")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_40vtb")
+theme_override_styles/hover = SubResource("StyleBoxFlat_lppig")
+text = "Quit"
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("5_j5umk")
+autoplay = true
+
+[connection signal="pressed" from="CenterContainer/VBoxContainer/btn_play" to="." method="_on_btn_play_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/btn_quit" to="." method="_on_btn_quit_pressed"]

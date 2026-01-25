@@ -1,0 +1,43 @@
+[gd_scene load_steps=6 format=3 uid="uid://bethg3dr703rn"]
+
+[ext_resource type="Script" uid="uid://dwsqdcpstsshv" path="res://scripts/plant_slot.gd" id="1_gocg3"]
+[ext_resource type="Texture2D" uid="uid://0m1tfh3mglm1" path="res://soil1.jpg" id="3_7cisn"]
+[ext_resource type="Texture2D" uid="uid://caurl18jmm5th" path="res://soil2.jpg" id="4_6gewj"]
+[ext_resource type="Texture2D" uid="uid://dbrwck3ka5qsw" path="res://Fruits.png" id="4_6ym28"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0iv65"]
+size = Vector2(80, 80)
+
+[node name="PlantSlot" type="Area2D"]
+z_index = 10
+script = ExtResource("1_gocg3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_0iv65")
+
+[node name="StartSoil" type="TextureRect" parent="."]
+offset_left = -40.0
+offset_top = -40.0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+texture = ExtResource("3_7cisn")
+expand_mode = 1
+
+[node name="PlantedSoil" type="TextureRect" parent="."]
+offset_left = -40.0
+offset_top = -40.0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+texture = ExtResource("4_6gewj")
+expand_mode = 1
+
+[node name="Fruit" type="Sprite2D" parent="."]
+visible = false
+z_index = 1
+position = Vector2(9.536743e-07, -2.0000153)
+scale = Vector2(1.6908494, 1.6908494)
+texture = ExtResource("4_6ym28")
+region_enabled = true
+region_rect = Rect2(11, 108, 46, 43)

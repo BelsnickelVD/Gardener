@@ -1,0 +1,34 @@
+[gd_scene load_steps=9 format=3 uid="uid://bcecoyy05mpkw"]
+
+[ext_resource type="Script" uid="uid://chnphdwtx6jfs" path="res://scripts/audio_manager.gd" id="1_a2hv1"]
+[ext_resource type="AudioStream" uid="uid://b3rladb0uuxfb" path="res://Audio/SFX/bug_death.wav" id="1_rtkc8"]
+[ext_resource type="AudioStream" uid="uid://b8d0e8wua5iie" path="res://Audio/SFX/shoot.wav" id="2_6nk5e"]
+[ext_resource type="AudioStream" uid="uid://dxp8341nfoooy" path="res://Audio/SFX/bug_hit.wav" id="3_lmi8f"]
+[ext_resource type="AudioStream" uid="uid://bhb73amvd7yjy" path="res://Audio/SFX/boss_spawn.ogg" id="5_1ggkt"]
+[ext_resource type="AudioStream" uid="uid://cwh75fnkauo7u" path="res://Audio/SFX/money.ogg" id="5_nv43o"]
+[ext_resource type="AudioStream" uid="uid://ltap2hnvo33i" path="res://Audio/SFX/boss_death.ogg" id="6_7ahar"]
+[ext_resource type="AudioStream" uid="uid://bs23iul6v1853" path="res://Audio/SFX/countdown.wav" id="8_7ahar"]
+
+[node name="AudioManager" type="Node"]
+script = ExtResource("1_a2hv1")
+
+[node name="BugDeathPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("1_rtkc8")
+
+[node name="Shoot" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_6nk5e")
+
+[node name="BugHit" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_lmi8f")
+
+[node name="BossSpawn" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_1ggkt")
+
+[node name="BossDeath" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_7ahar")
+
+[node name="Money" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_nv43o")
+
+[node name="Countdown" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_7ahar")

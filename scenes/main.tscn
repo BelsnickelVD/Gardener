@@ -1,0 +1,491 @@
+[gd_scene load_steps=33 format=3 uid="uid://b3tfuvtapdw8s"]
+
+[ext_resource type="PackedScene" uid="uid://dgn3ufmitgq56" path="res://scenes/hose.tscn" id="1_o5qli"]
+[ext_resource type="Script" uid="uid://1l62k3ffrofr" path="res://scripts/main.gd" id="1_sugp2"]
+[ext_resource type="Script" uid="uid://cept6c46214ls" path="res://scripts/bug_spawner.gd" id="2_0wfyh"]
+[ext_resource type="Texture2D" uid="uid://nq8im6vi1ncs" path="res://Grasstile.png" id="2_jbj1t"]
+[ext_resource type="Texture2D" uid="uid://cp7c7usms87rj" path="res://autumnLeaves.jpg" id="2_trceg"]
+[ext_resource type="PackedScene" uid="uid://bethg3dr703rn" path="res://scenes/plantSlot.tscn" id="4_jyhfs"]
+[ext_resource type="Texture2D" uid="uid://dcd63tiw0wlp" path="res://heart.png" id="4_tefeu"]
+[ext_resource type="AudioStream" uid="uid://b3rladb0uuxfb" path="res://Audio/SFX/bug_death.wav" id="5_tbgi4"]
+[ext_resource type="FontFile" uid="uid://dkskglufcmdgi" path="res://IcicleCountry2.otf" id="6_a8y0u"]
+[ext_resource type="Script" uid="uid://dice2dfjnmxtc" path="res://scenes/death_line.gd" id="7_o6xl0"]
+[ext_resource type="Script" uid="uid://c61oyoay8fsad" path="res://scripts/well.gd" id="8_85g3d"]
+[ext_resource type="Texture2D" uid="uid://tr35igs5afy4" path="res://well.png" id="8_tipki"]
+[ext_resource type="Texture2D" uid="uid://brx2000uuwsp8" path="res://shop.png" id="10_choun"]
+[ext_resource type="Script" uid="uid://vhy21nkweqrn" path="res://scenes/shop.gd" id="10_ya4ey"]
+[ext_resource type="Texture2D" uid="uid://bx57k8rmm08oi" path="res://path2.jpg" id="12_eb6dy"]
+[ext_resource type="AudioStream" uid="uid://cocccurbginu2" path="res://Audio/OST/main.wav" id="15_jkv2x"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_a8y0u"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tipki"]
+size = Vector2(604, 30)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a8y0u"]
+bg_color = Color(0.4236506, 0.42365065, 0.42365053, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.21960784, 0.21960784, 0.21960784, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jkv2x"]
+bg_color = Color(0.37142053, 0.70561695, 0.7171867, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.21950099, 0.21950105, 0.21950084, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jbj1t"]
+bg_color = Color(0.23529412, 0.47058824, 0.78431374, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.15487596, 0.154876, 0.15487587, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_muem4"]
+bg_color = Color(0.15686275, 0.3529412, 0.627451, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.15294118, 0.15294118, 0.15294118, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dp3eg"]
+bg_color = Color(0.3137255, 0.5882353, 0.9019608, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.15294118, 0.15294118, 0.15294118, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0ld40"]
+bg_color = Color(0.5509616, 0.10483443, 0.15974957, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.15294118, 0.15294118, 0.15294118, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gqmmt"]
+bg_color = Color(0.8056708, 0.163481, 0.2195982, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.15294118, 0.15294118, 0.15294118, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yc10j"]
+bg_color = Color(0.87370604, 0.20434597, 0.17528552, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.15294118, 0.15294118, 0.15294118, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jscy8"]
+bg_color = Color(0.13725491, 0.44705883, 0.34901962, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.15294118, 0.15294118, 0.15294118, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pm3ni"]
+bg_color = Color(0.19215687, 0.5921569, 0.46666667, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.15294118, 0.15294118, 0.15294118, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y6deb"]
+bg_color = Color(0.19215687, 0.5882353, 0.4627451, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.15294118, 0.15294118, 0.15294118, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_og1vs"]
+bg_color = Color(0.13796121, 0.4469781, 0.3480948, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.15294118, 0.15294118, 0.15294118, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2wyq8"]
+bg_color = Color(0.19218788, 0.592622, 0.46602696, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.15294118, 0.15294118, 0.15294118, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vxglm"]
+bg_color = Color(0.19050145, 0.5881203, 0.46241033, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.15294118, 0.15294118, 0.15294118, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_sugp2")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+texture_filter = 1
+texture_repeat = 2
+custom_minimum_size = Vector2(600, 1920)
+offset_left = 240.0
+offset_right = 840.0
+offset_bottom = 1947.0
+texture = ExtResource("2_jbj1t")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="PlayArea" type="ColorRect" parent="."]
+visible = false
+offset_left = 241.0
+offset_top = 27.0
+offset_right = 841.0
+offset_bottom = 1947.0
+color = Color(0.74432594, 0.522437, 0.32778504, 1)
+
+[node name="RightBar" type="TextureRect" parent="."]
+offset_left = 840.0
+offset_right = 1080.0
+offset_bottom = 1920.0
+texture = ExtResource("2_trceg")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="LeftBar" type="TextureRect" parent="."]
+texture_filter = 1
+texture_repeat = 2
+material = SubResource("CanvasItemMaterial_a8y0u")
+offset_right = 240.0
+offset_bottom = 1920.0
+texture = ExtResource("12_eb6dy")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="Hose" parent="." instance=ExtResource("1_o5qli")]
+z_index = 10
+position = Vector2(540, 1700)
+
+[node name="BugSpawner" type="Node2D" parent="."]
+script = ExtResource("2_0wfyh")
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="SeedRect" type="ColorRect" parent="UI"]
+offset_left = 887.0
+offset_top = 894.0
+offset_right = 1032.0
+offset_bottom = 939.0
+color = Color(0, 0, 0, 1)
+
+[node name="SeedBorder" type="ColorRect" parent="UI/SeedRect"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 2.0
+offset_right = 143.0
+offset_bottom = 42.0
+color = Color(0.8002307, 0.69905335, 0.18106344, 1)
+
+[node name="GoldBorder" type="ColorRect" parent="UI"]
+offset_left = 25.0
+offset_top = 894.0
+offset_right = 230.0
+offset_bottom = 939.0
+color = Color(0, 0, 0, 1)
+
+[node name="GoldRect" type="ColorRect" parent="UI/GoldBorder"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 3.0
+offset_right = 202.0
+offset_bottom = 42.0
+color = Color(0.8002307, 0.69905335, 0.18106344, 1)
+
+[node name="SeedCounter" type="Label" parent="UI"]
+z_index = 100
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -180.0
+offset_top = -100.0
+offset_right = -50.0
+offset_bottom = -55.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("6_a8y0u")
+theme_override_font_sizes/font_size = 45
+text = "Seeds: 0"
+horizontal_alignment = 2
+uppercase = true
+
+[node name="GoldCounter" type="Label" parent="UI"]
+z_index = 5
+offset_left = 28.0
+offset_top = 900.0
+offset_right = 158.0
+offset_bottom = 946.0
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("6_a8y0u")
+theme_override_font_sizes/font_size = 45
+uppercase = true
+
+[node name="Hearts" type="HBoxContainer" parent="UI"]
+custom_minimum_size = Vector2(32, 32)
+layout_direction = 2
+offset_left = 13.000002
+offset_top = 95.00004
+offset_right = 2058.0
+offset_bottom = 706.00006
+scale = Vector2(0.1, 0.1)
+
+[node name="Heart1" type="TextureRect" parent="UI/Hearts"]
+layout_mode = 2
+texture = ExtResource("4_tefeu")
+
+[node name="Heart2" type="TextureRect" parent="UI/Hearts"]
+layout_mode = 2
+texture = ExtResource("4_tefeu")
+
+[node name="Heart3" type="TextureRect" parent="UI/Hearts"]
+layout_mode = 2
+texture = ExtResource("4_tefeu")
+
+[node name="WaveLabel" type="Label" parent="UI"]
+offset_left = 898.0
+offset_top = 270.0
+offset_right = 945.0
+offset_bottom = 303.0
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("6_a8y0u")
+theme_override_font_sizes/font_size = 32
+text = "1/5"
+
+[node name="CountdownLabel" type="Label" parent="UI"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 6
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("6_a8y0u")
+theme_override_font_sizes/font_size = 80
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PlantSlots" type="Node2D" parent="."]
+position = Vector2(0, 945)
+
+[node name="PlantSlot" parent="PlantSlots" instance=ExtResource("4_jyhfs")]
+position = Vector2(340, 0)
+
+[node name="PlantSlot2" parent="PlantSlots" instance=ExtResource("4_jyhfs")]
+position = Vector2(440, 0)
+
+[node name="PlantSlot3" parent="PlantSlots" instance=ExtResource("4_jyhfs")]
+position = Vector2(540, 0)
+
+[node name="PlantSlot4" parent="PlantSlots" instance=ExtResource("4_jyhfs")]
+position = Vector2(640, 0)
+
+[node name="PlantSlot5" parent="PlantSlots" instance=ExtResource("4_jyhfs")]
+position = Vector2(740, 0)
+
+[node name="DeathLine" type="Area2D" parent="."]
+collision_layer = 2
+script = ExtResource("7_o6xl0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DeathLine"]
+position = Vector2(543, 840)
+shape = SubResource("RectangleShape2D_tipki")
+
+[node name="Well" type="Node2D" parent="."]
+script = ExtResource("8_85g3d")
+
+[node name="Sprite2D" type="Sprite2D" parent="Well"]
+position = Vector2(960, 574)
+scale = Vector2(0.7878289, 0.85644263)
+texture = ExtResource("8_tipki")
+region_enabled = true
+region_rect = Rect2(32, 32, 248, 296)
+
+[node name="WaterLabel" type="Label" parent="Well"]
+offset_left = 340.0
+offset_top = 1820.0
+offset_right = 468.0
+offset_bottom = 1843.0
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("6_a8y0u")
+
+[node name="StatsLabel" type="Label" parent="Well"]
+visible = false
+offset_left = 896.0
+offset_top = 272.0
+offset_right = 988.0
+offset_bottom = 303.0
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("6_a8y0u")
+
+[node name="WaterLevelBar" type="ProgressBar" parent="Well"]
+offset_left = 340.0
+offset_top = 832.0
+offset_right = 740.0
+offset_bottom = 872.0
+theme_override_styles/background = SubResource("StyleBoxFlat_a8y0u")
+theme_override_styles/fill = SubResource("StyleBoxFlat_jkv2x")
+value = 100.0
+show_percentage = false
+
+[node name="Shop" type="Node2D" parent="."]
+script = ExtResource("10_ya4ey")
+
+[node name="Sprite2D" type="Sprite2D" parent="Shop"]
+position = Vector2(119.5, 570)
+scale = Vector2(1.1055046, 1.4392524)
+texture = ExtResource("10_choun")
+region_enabled = true
+region_rect = Rect2(24, 16, 168, 176)
+
+[node name="Label" type="Label" parent="Shop"]
+visible = false
+offset_left = 67.0
+offset_top = 729.0
+offset_right = 167.0
+offset_bottom = 752.0
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("6_a8y0u")
+text = "+10 water
+"
+
+[node name="BuyWater" type="Button" parent="Shop"]
+offset_left = 10.0
+offset_top = 755.0
+offset_right = 230.0
+offset_bottom = 785.0
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("6_a8y0u")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_jbj1t")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_muem4")
+theme_override_styles/hover = SubResource("StyleBoxFlat_dp3eg")
+text = "Water +"
+
+[node name="BuyHeart" type="Button" parent="Shop"]
+offset_left = 10.0
+offset_top = 792.0
+offset_right = 230.0
+offset_bottom = 822.0
+theme_override_fonts/font = ExtResource("6_a8y0u")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_0ld40")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_gqmmt")
+theme_override_styles/hover = SubResource("StyleBoxFlat_yc10j")
+text = "Heart +"
+
+[node name="UpgradeWaterCap" type="Button" parent="Shop"]
+offset_left = 10.0
+offset_top = 320.0
+offset_right = 230.0
+offset_bottom = 360.0
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("6_a8y0u")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_jscy8")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pm3ni")
+theme_override_styles/hover = SubResource("StyleBoxFlat_y6deb")
+text = "Water Cap +"
+
+[node name="UpgradeWaterRegen" type="Button" parent="Shop"]
+offset_left = 10.0
+offset_top = 272.0
+offset_right = 230.0
+offset_bottom = 312.0
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("6_a8y0u")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_og1vs")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_2wyq8")
+theme_override_styles/hover = SubResource("StyleBoxFlat_vxglm")
+text = "Water Regen+"
+
+[node name="bug_death" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("5_tbgi4")
+
+[node name="Music" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("15_jkv2x")
+autoplay = true
+
+[connection signal="pressed" from="Shop/BuyWater" to="." method="_on_buy_pressed"]
